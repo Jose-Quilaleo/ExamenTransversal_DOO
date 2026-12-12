@@ -108,4 +108,6 @@ Las cargas siguen este orden secuencial (iniciando siempre en el primero al regi
 ### Reglas adicionales / Variantes
 
 - **Límite por cliente (R2):** máximo `3` cargas activas por cliente (aquellas que aún no están en estado `Entregada`).
+- **Capacidad por tipo (R3):** capacidad máxima: 100 pallets por carga (igual para los tres tipos) y los topes de cada dato propio, como 5.000 kg en la carga general.
+
 
