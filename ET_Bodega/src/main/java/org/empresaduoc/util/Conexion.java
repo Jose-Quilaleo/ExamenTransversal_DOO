@@ -1,4 +1,4 @@
-package org.empresaduoc.model;
+package org.empresaduoc.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

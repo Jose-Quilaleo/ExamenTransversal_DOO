@@ -5,7 +5,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import org.empresaduoc.app.AppNavigator;
 import org.empresaduoc.model.Carga;
-import org.empresaduoc.model.CargaRepository;
+import org.empresaduoc.repository.CargaRepository;
 
 public class FormController {
     @FXML private TextField txtc;

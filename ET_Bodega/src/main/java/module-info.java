@@ -10,4 +10,8 @@ module ComputacionFX {
     exports org.empresaduoc.app;
     exports org.empresaduoc.controller;
     exports org.empresaduoc.model;
+    exports org.empresaduoc.repository;
+    opens org.empresaduoc.repository to javafx.base;
+    exports org.empresaduoc.util;
+    opens org.empresaduoc.util to javafx.base;
 }

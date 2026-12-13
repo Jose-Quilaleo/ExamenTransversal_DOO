@@ -6,7 +6,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.empresaduoc.app.AppNavigator;
 import org.empresaduoc.model.Carga;
-import org.empresaduoc.model.CargaRepository;
+import org.empresaduoc.repository.CargaRepository;
 
 public class ListaController {
     @FXML private TableView<Carga> tablaCarga;

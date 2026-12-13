@@ -1,10 +1,9 @@
-package org.empresaduoc.model;
+package org.empresaduoc.repository;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-
-import java.io.FileWriter;
-import java.io.IOException;
+import org.empresaduoc.model.Carga;
+import org.empresaduoc.util.Conexion;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
