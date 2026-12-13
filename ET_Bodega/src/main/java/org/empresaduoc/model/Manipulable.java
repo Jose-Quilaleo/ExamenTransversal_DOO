@@ -1,4 +1,5 @@
 package org.empresaduoc.model;
 
-public interface Manipulable {
+public interface Manipulable{
+    String requisitoManipulacion();
 }
