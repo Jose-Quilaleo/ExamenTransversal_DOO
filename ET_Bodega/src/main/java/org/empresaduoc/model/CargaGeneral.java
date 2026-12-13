@@ -15,4 +15,24 @@ public class CargaGeneral extends Carga{
     public void setPesoKg(int pesoKg){this.pesoKg = pesoKg;}
     public String getEmbalaje(){return embalaje;}
     public void setEmbalaje(String embalaje){this.embalaje = embalaje;}
+
+    @Override
+    public int calcularCosto(){
+        int coste = 3000;
+        if (pesoKg > 1000){
+            coste += 500;
+        }return coste * getPallets() * getDias();
+    }
+    @Override
+    public String getTipo(){
+        return "Carga general";
+    }
+    @Override
+    public String requisitoManipulacion(){
+        String emb ="";
+        if (embalaje != null){
+            emb = embalaje.toLowerCase();
+        }
+        return "Carga general: transpapeleta o grua orquilla (" + pesoKg + " kg, " + emb + ")";
+    }
 }
