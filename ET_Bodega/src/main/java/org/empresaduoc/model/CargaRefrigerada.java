@@ -15,3 +15,21 @@ public class CargaRefrigerada extends Carga{
     public void setTemperatura(int temperatura) {this.temperatura = temperatura;}
     public String getProducto(){return producto;}
     public void setProducto(String producto){this.producto = producto;}
+    @Override
+    public int calcularCosto(){
+        int coste = 8000;
+        if (temperatura < 0){
+            coste += 2000;
+        }return coste * getPallets() * getDias();
+    }
+    @Override
+    public String getTipo(){return "Carga refrigerada";}
+    @Override
+    public String requisitoManipulacion(){
+        String prod = "";
+        if (producto != null){
+            prod = producto.toLowerCase();
+        }
+        return "Carga refrigerada: camara de frío a " + temperatura + " °C (" + prod + ")";
+    }
+}
