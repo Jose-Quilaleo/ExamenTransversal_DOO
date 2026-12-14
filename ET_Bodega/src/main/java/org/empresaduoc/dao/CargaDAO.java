@@ -1,4 +1,6 @@
 package org.empresaduoc.dao;
+import org.empresaduoc.model.Carga;
+import java.util.List;
 
 public class CargaDAO {
   List<Carga> listarTodas();
