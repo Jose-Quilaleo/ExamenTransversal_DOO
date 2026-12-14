@@ -2,14 +2,10 @@ package org.empresaduoc.repository;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import org.empresaduoc.dao.CargaDAO;
+import org.empresaduoc.dao.SqlCargaDAO;
 import org.empresaduoc.model.Carga;
-import org.empresaduoc.util.Conexion;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
 
 public class CargaRepository{
    private static CargaDAO cargaDAO = new SqlCargaDAO();
