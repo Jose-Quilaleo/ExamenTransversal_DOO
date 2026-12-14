@@ -1,0 +1,48 @@
+CREATE DATABASE IF NOT EXISTS bodega_logistica;
+USE bodega_logistica;
+
+CREATE TABLE IF NOT EXISTS clientes (
+    rut VARCHAR(15) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono INT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS cargas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codigo VARCHAR(20) NOT NULL UNIQUE,
+    tipo VARCHAR(30) NOT NULL,
+    descripcion VARCHAR(255) NOT NULL,
+    pallets INT NOT NULL,
+    peso_kg INT NULL,
+    embalaje VARCHAR(30) NULL,
+    temperatura INT NULL,
+    producto VARCHAR(50) NULL,
+    clase_riesgo INT NULL,
+    ventilacion VARCHAR(30) NULL
+);
+
+CREATE TABLE IF NOT EXISTS almacenajes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    carga_id INT NOT NULL UNIQUE,
+    cliente_rut VARCHAR(15) NOT NULL,
+    dias INT NOT NULL,
+    estado VARCHAR(30) NOT NULL,
+    FOREIGN KEY (carga_id) REFERENCES cargas(id) ON DELETE CASCADE,
+    FOREIGN KEY (cliente_rut) REFERENCES clientes(rut)
+);
+
+-- Datos iniciales de prueba
+INSERT INTO clientes (rut, nombre, telefono) VALUES
+('12345678-9', 'Distribuidora Automotriz.', 912345678),
+('19876543-2', 'Alimentos del Sur', 987654321),
+('15432198-K', 'Química Spa', 956781234);
+
+INSERT INTO cargas (id, codigo, tipo, descripcion, pallets, peso_kg, embalaje, temperatura, producto, clase_riesgo, ventilacion) VALUES
+(1, 'CG-0001', 'Carga general', 'cajas de repuestos automotrices', 10, 1200, 'Pallet', NULL, NULL, NULL, NULL),
+(2, 'CR-0015', 'Carga refrigerada', 'filetes de salmón congelado', 15, NULL, NULL, -18, 'Alimentos', NULL, NULL),
+(3, 'CP-0008', 'Carga peligrosa', 'acidos industriales inflamables', 6, NULL, NULL, NULL, NULL, 3, 'Obligatoria');
+
+INSERT INTO almacenajes (carga_id, cliente_rut, dias, estado) VALUES
+(1, '12345678-9', 5, 'Recibida'),
+(2, '19876543-2', 12, 'Almacenada'),
+(3, '15432198-K', 4, 'En despacho');
