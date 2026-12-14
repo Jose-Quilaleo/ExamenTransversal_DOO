@@ -1,25 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.control.TextField?>
-<VBox alignment="CENTER" spacing="15" stylesheets="@styles.css"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.empresaduoc.controller.FormController">
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.String?>
 
-    <Label text="Registro" stylesheets="@styles.css"/>
+<ScrollPane fitToWidth="true" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.empresaduoc.controller.FormController">
+    <VBox alignment="CENTER" spacing="15">
+        <padding>
+            <Insets bottom="20" left="25" right="25" top="20" />
+        </padding>
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Registro de Carga - Bodega y Logística" />
+        <GridPane alignment="CENTER" hgap="10" vgap="10">
+            <Label text="Tipo de carga:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione el Tipo" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Carga general" />
+                        <String fx:value="Carga refrigerada" />
+                        <String fx:value="Carga peligrosa" />
+                    </FXCollections>
+                </items>
+            </ComboBox>
+            <Label text="Código (ej. CG-1234):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtCodigo" promptText="CG-1234 / CR-1234 / CP-1234" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="txtDescripcion" promptText="Descripción de la mercadería" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Cantidad de pallets:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="txtPallets" promptText="Entre 1 y 100" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Días de almacenaje:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <TextField fx:id="txtDias" promptText="Entre 1 y 365" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+            <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
 
-    <GridPane hgap="10" vgap="10" alignment="CENTER" prefHeight="300" prefWidth="600">
-        <Label text="" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <TextField fx:id="txt" promptText=""
-                   GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="300"/>
-    </GridPane>
-    <Label fx:id="lbl" stylesheets="@styles.css"/>
+            <Separator GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="6" />
+            <Label text="RUT Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+            <TextField fx:id="txtRut" promptText="12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+            <Label text="Nombre Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+            <TextField fx:id="txtNombre" promptText="Nombre o razón social" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+            <Label text="Teléfono:" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+            <TextField fx:id="txtTelefono" promptText="Ej: 912345678" GridPane.columnIndex="1" GridPane.rowIndex="9" />
 
-    <HBox alignment="CENTER" spacing="10">
-        <Button text="Guardar" onAction="#guardarCarga"/>
-        <Button text="Volver" onAction="#volverLista"/>
-    </HBox>
-</VBox>
+            <Separator GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="10" />
+            <Label text="Peso por pallet (kg):" GridPane.columnIndex="0" GridPane.rowIndex="11" />
+            <TextField fx:id="txtPeso" promptText="Solo Carga general (1 - 5000)" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+            <Label text="Embalaje:" GridPane.columnIndex="0" GridPane.rowIndex="12" />
+            <ComboBox fx:id="cmbEmbalaje" maxWidth="Infinity" promptText="Seleccione el Embalaje" GridPane.columnIndex="1" GridPane.rowIndex="12">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Caja" />
+                        <String fx:value="Saco" />
+                        <String fx:value="Pallet" />
+                    </FXCollections>
+                </items>
+            </ComboBox>
+            <Label text="Temperatura (°C):" GridPane.columnIndex="0" GridPane.rowIndex="13" />
+            <TextField fx:id="txtTemperatura" promptText="Solo Carga refrigerada (-25 a 10)" GridPane.columnIndex="1" GridPane.rowIndex="13" />
+            <Label text="Tipo de producto:" GridPane.columnIndex="0" GridPane.rowIndex="14" />
+            <ComboBox fx:id="cmbProducto" maxWidth="Infinity" promptText="Seleccione el Producto" GridPane.columnIndex="1" GridPane.rowIndex="14">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Alimentos" />
+                        <String fx:value="Medicamentos" />
+                        <String fx:value="Otros" />
+                    </FXCollections>
+                </items>
+            </ComboBox>
+            <Label text="Clase de riesgo (1-9):" GridPane.columnIndex="0" GridPane.rowIndex="15" />
+            <TextField fx:id="txtRiesgo" promptText="Solo Carga peligrosa (1 - 9)" GridPane.columnIndex="1" GridPane.rowIndex="15" />
+            <Label text="Ventilación:" GridPane.columnIndex="0" GridPane.rowIndex="16" />
+            <ComboBox fx:id="cmbVentilacion" maxWidth="Infinity" promptText="Seleccione la Ventilación" GridPane.columnIndex="1" GridPane.rowIndex="16">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Natural" />
+                        <String fx:value="Obligatoria" />
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </GridPane>
+        <Label fx:id="lblMensaje" styleClass="label-error" />
+        <HBox alignment="CENTER" spacing="15">
+            <Button onAction="#guardarCarga" text="Guardar" />
+            <Button onAction="#volverLista" style="-fx-background-color:#757575" text="Volver" />
+        </HBox>
+    </VBox>
+</ScrollPane>
