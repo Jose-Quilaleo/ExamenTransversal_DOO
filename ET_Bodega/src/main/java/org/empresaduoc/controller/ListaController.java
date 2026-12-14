@@ -1,13 +1,20 @@
 package org.empresaduoc.controller;
-
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.empresaduoc.app.AppNavigator;
 import org.empresaduoc.model.Carga;
 import org.empresaduoc.repository.CargaRepository;
-
+import java.util.Optional;
 public class ListaController {
      @FXML private TableView<Carga> tablaCargas;
     @FXML private TableColumn<Carga, String> colCodigo;
