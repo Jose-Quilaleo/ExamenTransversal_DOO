@@ -1,22 +1,117 @@
-.root{
-    -fx-font-family: "Arial Black";
-    -fx-padding: 20;
-    -fx-background-color: #4599b3;
+/* Configuración global de la ventana */
+.root {
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    -fx-padding: 25;
+    -fx-background-color: #e8d8c3; /* Fondo café claro / cartón kraft más notable */
 }
-.button{
-    -fx-background-color: #2d7ff9;
-    -fx-text-fill:white;
-    -fx-font-weight:bold;
-    -fx-padding: 8 16 8 16;
+
+/* Asegura que el ScrollPane del formulario tenga el mismo fondo café */
+.scroll-pane, .scroll-pane > .viewport {
+    -fx-background-color: #e8d8c3;
 }
-.button:hover{
-    -fx-background-color: #1a62d6;
+
+/* Tipografía general */
+.label {
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #3b2313; /* Café oscuro para buena lectura */
 }
-.label-error{
-    -fx-text-fill: #4a15d1;
-    -fx-font-weight: Calibri;
+
+/* Títulos o encabezados */
+.label-title, .header-label {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4a2c18; /* Café madera / cartón oscuro */
 }
-.Label{
-    -fx-font-size:20px;
+
+/* Mensajes de error o alerta */
+.label-error {
+    -fx-text-fill: #c62828; /* Rojo alerta legible */
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+/* Campos de texto (TextField) y ComboBox del formulario */
+.text-field, .combo-box {
+    -fx-background-color: #fdfaf5;
+    -fx-border-color: #a67c52;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 14px;
+}
+
+.text-field {
+    -fx-padding: 8 12 8 12;
+    -fx-text-fill: #3b2313;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #3b2313;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #7c4d25; /* Café intenso al seleccionar */
+    -fx-border-width: 1.5;
+}
+
+/* Botones principales (Estilo bodega / caja de cartón) */
+.button {
+    -fx-background-color: #a66e38; /* Café cartón cálido y notable */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #8b5a2b; /* Tono más oscuro al pasar el mouse */
+}
+
+.button:pressed {
+    -fx-background-color: #6f451f;
+}
+
+/* Tabla de datos (TableView) */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #b89572;
+    -fx-border-radius: 6;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #d6bd9e;
+    -fx-border-color: transparent transparent #a67c52 transparent;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4a2c18;
+    -fx-padding: 10;
+}
+
+.table-row-cell {
+    -fx-background-color: #fdfaf5;
+    -fx-border-color: transparent transparent #e6d7c3 transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f3e8d8; /* Efecto cebra en tono cartón suave */
+}
+
+/* Fila seleccionada: fondo café cartón marcado y texto café oscuro legible */
+.table-row-cell:selected,
+.table-row-cell:filled:selected,
+.table-row-cell:filled:selected:focused {
+    -fx-background-color: #cfa97e;
+    -fx-table-cell-border-color: #a67c52;
+}
+
+.table-row-cell:selected .table-cell,
+.table-row-cell:filled:selected .table-cell,
+.table-row-cell:filled:selected:focused .table-cell {|
+    -fx-text-fill: #3b2313;
     -fx-font-weight: bold;
 }
