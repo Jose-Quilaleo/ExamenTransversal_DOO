@@ -2,66 +2,48 @@ package org.empresaduoc.repository;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import org.empresaduoc.dao.CargaDAO;
+import org.empresaduoc.dao.SqlCargaDAO;
 import org.empresaduoc.model.Carga;
-import org.empresaduoc.util.Conexion;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
 
 public class CargaRepository{
-    public static final ObservableList<Carga> CARGAS =
-            FXCollections.observableArrayList(
-                    new Carga()
-            );
+   private static CargaDAO cargaDAO = new SqlCargaDAO();
+    private static ObservableList<Carga> cargas = FXCollections.observableArrayList();
+
     public static ObservableList<Carga> getCargas(){
-        ObservableList<Carga> cargas = FXCollections.observableArrayList();
-        String sql = "";
-        try(Connection conn = Conexion.getConexion();
-            PreparedStatement stmt = conn.prepareStatement(sql);
-            ResultSet rs = stmt.executeQuery()){
-            while(rs.next()){
-                cargas.add(new Carga(
-                ));
-            }
-        }catch (SQLException e){
-            e.printStackTrace();
-        }
+        cargas.setAll(cargaDAO.listarTodas());
         return cargas;
     }
-    public static void agregar(Carga carga){
-        String sql = "";
-        try(Connection conn = Conexion.getConexion()){
-            try (PreparedStatement stmtConsultas = conn.prepareStatement(sql,Statement.RETURN_GENERATED_KEYS)){
-                stmtConsultas.executeUpdate();
-                try(ResultSet keys = stmtConsultas.getGeneratedKeys()){
-                    if(keys.next()){
-                        carga.setId(keys.getInt(1));
-                    }
-                }
+    public static boolean existeCodigo(String codigo){
+        return cargaDAO.existeCodigo(codigo);
+    }
+    public static int contarCargasActivasPorCliente(String rut){
+        int contador = 0;
+        for(Carga c : getCargas()){
+            if(c.getCliente() != null
+                    && c.getCliente().getRut().equalsIgnoreCase(rut)
+                    && !"Entregada".equalsIgnoreCase(c.getEstado())) {
+                contador++;
             }
-        }catch (SQLException e) {
-            e.printStackTrace();
-        }
+        }return contador;
     }
-    public static void actualizar(Carga cargaEditado){
-        String sql = "";
-        try(Connection conn = Conexion.getConexion();
-            PreparedStatement stmt = conn.prepareStatement(sql)){
-            stmt.executeUpdate();
-        }catch (SQLException e){
-            e.printStackTrace();
-        }
+    public static boolean agregar(Carga carga){
+        if(cargaDAO.insertar(carga)){
+            cargas.add(carga);
+            return true;
+        }return false;
     }
-    public static void eliminar(Carga carga){
-        String sql = "";
-        try(Connection conn = Conexion.getConexion();
-            PreparedStatement stmt  = conn.prepareStatement(sql)){
-            stmt.setInt(1, carga.getId());
-            stmt.executeUpdate();
-        }catch (SQLException e){
-            e.printStackTrace();
-        }
+    public static boolean actualizar(Carga carga){
+        if(cargaDAO.actualizar(carga)){
+            cargas.setAll(cargaDAO.listarTodas());
+            return true;
+        }return false;
     }
+    public static boolean eliminar(Carga carga){
+        if(cargaDAO.eliminar(carga.getId())){
+            cargas.remove(carga);
+            return true;
+        }return false;
+    }
+}
