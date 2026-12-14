@@ -1,4 +1,10 @@
 package org.empresaduoc.dao;
+import org.empresaduoc.model.*;
+import org.empresaduoc.util.Conexion;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
 
 public class sqlCargaDAO {
   @Override
