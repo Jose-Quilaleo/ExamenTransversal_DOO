@@ -1,10 +1,15 @@
 package org.empresaduoc.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import org.empresaduoc.app.AppNavigator;
 import org.empresaduoc.model.Carga;
+import org.empresaduoc.model.CargaGeneral;
+import org.empresaduoc.model.CargaPeligrosa;
+import org.empresaduoc.model.CargaRefrigerada;
+import org.empresaduoc.model.Cliente;
 import org.empresaduoc.repository.CargaRepository;
 
 public class FormController {
